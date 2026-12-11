@@ -118,7 +118,7 @@ const Home = () => {
 
           <img
             src={restaurante}
-            alt="Restaurante del Grand Imperial Hotel"
+            alt="Restaurante del Imperial Hotel"
             width={800}
             height={500}
             loading="lazy"

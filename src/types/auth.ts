@@ -2,7 +2,7 @@
 export interface User {
   id: number
   usuario: string
-  rol: 'Administrador' | 'Invitado' | 'Colaborador'
+  rol: 'Administrador' | 'Invitado'
 }
 
 // Respuesta del login JWT

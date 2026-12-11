@@ -179,7 +179,7 @@ const AdminPage = () => {
 
         <h1>Gestión de habitaciones</h1>
 
-        <p>Administre las habitaciones de Grand Imperial Hotel.</p>
+        <p>Administre las habitaciones de Imperial Hotel.</p>
 
       </div>
 
