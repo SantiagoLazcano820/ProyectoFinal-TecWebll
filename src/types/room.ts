@@ -1,4 +1,3 @@
-// Datos de una habitación
 export interface Room {
   id: string
   numero: string
@@ -10,7 +9,6 @@ export interface Room {
   disponible: boolean
 }
 
-// Datos para registrar y modificar habitaciones
 export interface RoomData {
   numero: string
   nombre: string

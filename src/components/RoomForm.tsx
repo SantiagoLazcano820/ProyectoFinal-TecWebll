@@ -1,11 +1,7 @@
-// Hooks React
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-
-// Tipos habitación
 import type { Room, RoomData } from '../types/room'
 
-// Props formulario
 interface Props {
   room: Room | null
   onSave: (data: RoomData) => Promise<void>
@@ -14,7 +10,6 @@ interface Props {
 
 const RoomForm = ({ room, onSave, onCancel }: Props) => {
 
-  // Estados de los inputs
   const [numero, setNumero] = useState(room?.numero || '')
   const [nombre, setNombre] = useState(room?.nombre || '')
   const [tipo, setTipo] = useState(room?.tipo || 'Simple')
@@ -26,13 +21,11 @@ const RoomForm = ({ room, onSave, onCancel }: Props) => {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
-  // Enviar formulario
   const handleSubmit = async (e: FormEvent) => {
 
     e.preventDefault()
     setError('')
 
-    // Validar campos obligatorios
     if (
       !numero.trim() ||
       !nombre.trim() ||
@@ -44,25 +37,21 @@ const RoomForm = ({ room, onSave, onCancel }: Props) => {
       return
     }
 
-    // Validar número habitación
     if (!/^[0-9]+$/.test(numero)) {
       setError('El número de habitación debe ser numérico')
       return
     }
 
-    // Validar longitud nombre
     if (nombre.trim().length < 3) {
       setError('El nombre debe tener al menos 3 caracteres')
       return
     }
 
-    // Validar precio
     if (!Number.isFinite(Number(precio)) || Number(precio) <= 0) {
       setError('El precio debe ser mayor a cero')
       return
     }
 
-    // Validar capacidad
     if (
       !Number.isInteger(Number(capacidad)) ||
       Number(capacidad) < 1 ||
@@ -72,13 +61,11 @@ const RoomForm = ({ room, onSave, onCancel }: Props) => {
       return
     }
 
-    // Validar descripción
     if (descripcion.trim().length < 10) {
       setError('La descripción debe tener al menos 10 caracteres')
       return
     }
 
-    // Datos de la habitación
     const data: RoomData = {
       numero: numero.trim(),
       nombre: nombre.trim(),
@@ -89,7 +76,6 @@ const RoomForm = ({ room, onSave, onCancel }: Props) => {
       disponible
     }
 
-    // Guardar habitación
     setSaving(true)
 
     try {

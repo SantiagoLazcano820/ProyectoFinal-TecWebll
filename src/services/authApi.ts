@@ -1,10 +1,6 @@
-// Librería HTTP para consumir APIs
 import axios from 'axios'
-
-// Tipos de autenticación
 import type { LoginResponse, User } from '../types/auth'
 
-// Instancia principal de Axios
 const API = axios.create({
   baseURL: 'https://libreriamanitas.com/apilogin',
   headers: {
@@ -13,13 +9,10 @@ const API = axios.create({
   timeout: 15000
 })
 
-// Interceptor para enviar JWT automáticamente
 API.interceptors.request.use((config) => {
 
-  // Obtener token guardado
   const token = localStorage.getItem('token')
 
-  // Agregar token a la cabecera HTTP
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -27,7 +20,6 @@ API.interceptors.request.use((config) => {
   return config
 })
 
-// Login del usuario
 export const loginRequest = async (
   usuario: string,
   password: string
@@ -44,7 +36,6 @@ export const loginRequest = async (
   return response.data
 }
 
-// Verificar sesión JWT
 export const verifyRequest = async () => {
 
   const response = await API.get<{
@@ -55,7 +46,6 @@ export const verifyRequest = async () => {
   return response.data
 }
 
-// Logout del sistema
 export const logoutRequest = async () => {
 
   const response = await API.get('/logout.php')

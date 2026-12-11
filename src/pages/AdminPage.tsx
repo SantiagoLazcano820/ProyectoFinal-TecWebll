@@ -1,45 +1,29 @@
-// Hooks React
 import { useEffect, useState } from 'react'
-
-// Funciones API habitaciones
 import {
   getRooms,
   createRoom,
   updateRoom,
   deleteRoom
 } from '../services/roomApi'
-
-// Tipos habitación
 import type { Room, RoomData } from '../types/room'
-
-// Componentes
 import RoomCard from '../components/RoomCard'
 import RoomForm from '../components/RoomForm'
 import Seo from '../components/Seo'
 
 const AdminPage = () => {
 
-  // Estado habitaciones
   const [rooms, setRooms] = useState<Room[]>([])
-
-  // Habitación seleccionada
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null)
-
-  // Estados interfaz
   const [showForm, setShowForm] = useState(false)
   const [loading, setLoading] = useState(true)
   const [deleting, setDeleting] = useState(false)
-
-  // Estados mensajes
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
-  // Cargar habitaciones al iniciar
   useEffect(() => {
     cargarHabitaciones()
   }, [])
 
-  // GET: Obtener habitaciones
   const cargarHabitaciones = async () => {
 
     setLoading(true)
@@ -61,7 +45,6 @@ const AdminPage = () => {
     }
   }
 
-  // Mostrar formulario nuevo
   const handleNew = () => {
 
     setSelectedRoom(null)
@@ -69,7 +52,6 @@ const AdminPage = () => {
     setMessage('')
   }
 
-  // Mostrar formulario editar
   const handleEdit = (room: Room) => {
 
     setSelectedRoom(room)
@@ -77,13 +59,11 @@ const AdminPage = () => {
     setMessage('')
   }
 
-  // POST o PUT: Guardar habitación
   const handleSave = async (data: RoomData) => {
 
     setError('')
     setMessage('')
 
-    // Validar número de habitación duplicado
     const existe = rooms.some(
       (room) =>
         room.numero === data.numero &&
@@ -98,14 +78,12 @@ const AdminPage = () => {
 
       if (selectedRoom) {
 
-        // PUT: Modificar
         await updateRoom(selectedRoom.id, data)
 
         setMessage('Habitación modificada correctamente')
 
       } else {
 
-        // POST: Registrar
         await createRoom(data)
 
         setMessage('Habitación registrada correctamente')
@@ -115,7 +93,6 @@ const AdminPage = () => {
       setShowForm(false)
       setSelectedRoom(null)
 
-      // Actualizar habitaciones
       await cargarHabitaciones()
 
     } catch {
@@ -125,7 +102,6 @@ const AdminPage = () => {
     }
   }
 
-  // DELETE: Eliminar habitación
   const handleDelete = async (id: string) => {
 
     const confirmacion = window.confirm(
@@ -159,7 +135,6 @@ const AdminPage = () => {
     }
   }
 
-  // Contar habitaciones disponibles
   const disponibles = rooms.filter(
     (room) => room.disponible
   ).length

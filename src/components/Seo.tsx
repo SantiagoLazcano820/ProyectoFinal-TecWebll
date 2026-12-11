@@ -1,7 +1,5 @@
-// Librería SEO
 import { Helmet } from 'react-helmet-async'
 
-// Props SEO
 interface Props {
   title: string
   description: string

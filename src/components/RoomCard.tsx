@@ -1,12 +1,8 @@
-// Tipo habitación
 import type { Room } from '../types/room'
-
-// Imágenes habitaciones
 import simple from '../assets/simple.jpg'
 import doble from '../assets/doble.jpg'
 import suite from '../assets/suite.jpg'
 
-// Props del componente
 interface Props {
   room: Room
   onEdit?: (room: Room) => void
@@ -16,7 +12,6 @@ interface Props {
 
 const RoomCard = ({ room, onEdit, onDelete, disabled }: Props) => {
 
-  // Seleccionar imagen según tipo
   let imagen = simple
 
   if (room.tipo === 'Doble') {

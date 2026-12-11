@@ -1,19 +1,11 @@
-// Hooks React
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-
-// Navegación rutas
 import { useNavigate } from 'react-router-dom'
-
-// Contexto autenticación JWT
 import { useAuth } from '../context/AuthContext'
-
-// SEO
 import Seo from '../components/Seo'
 
 const LoginPage = () => {
 
-  // Estados de los inputs
   const [usuario, setUsuario] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -22,13 +14,11 @@ const LoginPage = () => {
   const { login } = useAuth()
   const navigate = useNavigate()
 
-  // Enviar formulario login
   const handleSubmit = async (e: FormEvent) => {
 
     e.preventDefault()
     setError('')
 
-    // Validar campos
     if (!usuario.trim() || !password) {
       setError('Complete todos los campos')
       return
@@ -44,20 +34,17 @@ const LoginPage = () => {
       return
     }
 
-    // Consumir login API
     setSending(true)
 
     const user = await login(usuario.trim(), password)
 
     setSending(false)
 
-    // Login incorrecto
     if (!user) {
       setError('Credenciales incorrectas o servicio no disponible')
       return
     }
 
-    // Obtener rol usuario
     const rol = user.rol
 
     if (rol === 'Administrador') {

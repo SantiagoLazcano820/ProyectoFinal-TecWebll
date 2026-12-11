@@ -1,13 +1,6 @@
-// Hooks React
 import { useEffect, useState } from 'react'
-
-// API habitaciones
 import { getRooms } from '../services/roomApi'
-
-// Tipo habitación
 import type { Room } from '../types/room'
-
-// Componentes
 import RoomCard from '../components/RoomCard'
 import Seo from '../components/Seo'
 
@@ -16,16 +9,12 @@ const GuestPage = () => {
   const [rooms, setRooms] = useState<Room[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
-  // Estado filtro
   const [tipo, setTipo] = useState('Todos')
 
-  // Cargar habitaciones al iniciar
   useEffect(() => {
     cargarHabitaciones()
   }, [])
 
-  // GET: Obtener habitaciones
   const cargarHabitaciones = async () => {
 
     setLoading(true)
@@ -48,7 +37,6 @@ const GuestPage = () => {
     }
   }
 
-  // Filtrar habitaciones por tipo
   const habitacionesFiltradas = rooms.filter(
     (room) => tipo === 'Todos' || room.tipo === tipo
   )

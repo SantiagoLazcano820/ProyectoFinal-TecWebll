@@ -4,19 +4,13 @@ import {
   Routes,
   Route
 } from 'react-router-dom'
-
-// Páginas
 import Home from '../pages/Home'
 import LoginPage from '../pages/LoginPage'
 import AdminPage from '../pages/AdminPage'
 import GuestPage from '../pages/GuestPage'
 import UnauthorizedPage from '../pages/UnauthorizedPage'
 import NotFoundPage from '../pages/NotFoundPage'
-
-// Layout principal
 import MainLayout from '../layouts/MainLayout'
-
-// Protección JWT
 import ProtectedRoute from '../components/ProtectedRoute'
 
 const AppRoutes = () => {

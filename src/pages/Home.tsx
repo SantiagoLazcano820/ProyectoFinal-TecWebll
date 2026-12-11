@@ -1,13 +1,6 @@
-// Navegación
 import { Link } from 'react-router-dom'
-
-// Contexto autenticación
 import { useAuth } from '../context/AuthContext'
-
-// SEO
 import Seo from '../components/Seo'
-
-// Imágenes
 import hotel from '../assets/hotel.jpg'
 import habitacion from '../assets/habitacion.jpg'
 import restaurante from '../assets/restaurante.jpg'

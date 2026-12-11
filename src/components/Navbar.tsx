@@ -1,15 +1,10 @@
-// Navegación entre rutas
 import { Link, useNavigate } from 'react-router-dom'
-
-// Contexto autenticación
 import { useAuth } from '../context/AuthContext'
 
 const Navbar = () => {
 
   const { user, logout, loading } = useAuth()
   const navigate = useNavigate()
-
-  // Cerrar sesión
   const handleLogout = async () => {
 
     await logout()
